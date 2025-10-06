@@ -1,0 +1,76 @@
+{
+  "push": {
+    "ref": "refs/heads/main",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "1234567890123456789012345678901234567890",
+    "created": true,
+    "deleted": false,
+    "forced": false,
+    "base_ref": null,
+    "compare": "https://github.com/aaronaddleman/easy-mkdocs/commit/1234567890123456789012345678901234567890",
+    "commits": [
+      {
+        "id": "1234567890123456789012345678901234567890",
+        "tree_id": "tree_id_here",
+        "distinct": true,
+        "message": "Test commit for local GitHub Actions",
+        "timestamp": "2025-09-19T12:00:00Z",
+        "url": "https://github.com/aaronaddleman/easy-mkdocs/commit/1234567890123456789012345678901234567890",
+        "author": {
+          "name": "Test Author",
+          "email": "test@example.com",
+          "username": "testuser"
+        },
+        "committer": {
+          "name": "Test Author",
+          "email": "test@example.com",
+          "username": "testuser"
+        },
+        "added": [],
+        "removed": [],
+        "modified": ["Dockerfile"]
+      }
+    ],
+    "head_commit": {
+      "id": "1234567890123456789012345678901234567890",
+      "tree_id": "tree_id_here",
+      "distinct": true,
+      "message": "Test commit for local GitHub Actions",
+      "timestamp": "2025-09-19T12:00:00Z",
+      "url": "https://github.com/aaronaddleman/easy-mkdocs/commit/1234567890123456789012345678901234567890",
+      "author": {
+        "name": "Test Author",
+        "email": "test@example.com",
+        "username": "testuser"
+      },
+      "committer": {
+        "name": "Test Author",
+        "email": "test@example.com",
+        "username": "testuser"
+      },
+      "added": [],
+      "removed": [],
+      "modified": ["Dockerfile"]
+    },
+    "repository": {
+      "id": 123456789,
+      "name": "easy-mkdocs",
+      "full_name": "aaronaddleman/easy-mkdocs",
+      "private": false,
+      "owner": {
+        "name": "aaronaddleman",
+        "login": "aaronaddleman"
+      },
+      "html_url": "https://github.com/aaronaddleman/easy-mkdocs",
+      "default_branch": "main"
+    },
+    "pusher": {
+      "name": "aaronaddleman",
+      "email": "aaron@example.com"
+    },
+    "sender": {
+      "login": "aaronaddleman",
+      "type": "User"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# act configuration file
+# Default settings for running GitHub Actions locally
+
+# Use more compatible runner image
+--platform ubuntu-latest=catthehacker/ubuntu:act-latest
+
+# Use secrets file (create .secrets with your tokens)
+--secret-file .secrets
+
+# Use Linux AMD64 architecture for consistency
+--container-architecture linux/amd64
+
+# Show more verbose output
+--verbose
+
+# Reuse containers for faster subsequent runs
+--reuse
