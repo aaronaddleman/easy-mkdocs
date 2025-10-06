@@ -1,0 +1,36 @@
+{
+  "release": {
+    "url": "https://api.github.com/repos/aaronaddleman/easy-mkdocs/releases/123456",
+    "assets_url": "https://api.github.com/repos/aaronaddleman/easy-mkdocs/releases/123456/assets",
+    "upload_url": "https://uploads.github.com/repos/aaronaddleman/easy-mkdocs/releases/123456/assets{?name,label}",
+    "html_url": "https://github.com/aaronaddleman/easy-mkdocs/releases/tag/v1.0.0",
+    "id": 123456,
+    "tag_name": "v1.0.0",
+    "target_commitish": "main",
+    "name": "Version 1.0.0",
+    "draft": false,
+    "prerelease": false,
+    "created_at": "2025-09-19T12:00:00Z",
+    "published_at": "2025-09-19T12:00:00Z",
+    "assets": [],
+    "tarball_url": "https://api.github.com/repos/aaronaddleman/easy-mkdocs/tarball/v1.0.0",
+    "zipball_url": "https://api.github.com/repos/aaronaddleman/easy-mkdocs/zipball/v1.0.0",
+    "body": "First major release of easy-mkdocs with Docker optimizations"
+  },
+  "repository": {
+    "id": 123456789,
+    "name": "easy-mkdocs",
+    "full_name": "aaronaddleman/easy-mkdocs",
+    "private": false,
+    "owner": {
+      "login": "aaronaddleman",
+      "type": "User"
+    },
+    "html_url": "https://github.com/aaronaddleman/easy-mkdocs",
+    "default_branch": "main"
+  },
+  "sender": {
+    "login": "aaronaddleman",
+    "type": "User"
+  }
+}

@@ -1,19 +1,46 @@
-# Docker CI/CD Setup
+# Docker CI/CD Setup (Optimized)
 
-This repository includes automated Docker image building and publishing workflows.
+This repository includes **optimized** automated Docker image building and publishing workflows for fast development cycles.
 
-## GitHub Container Registry (Recommended)
+## 🚀 Fast Development Workflow
 
-The main workflow (`docker-build-push.yml`) automatically:
+The main workflow (`docker-fast.yml`) is optimized for speed:
 - Builds Docker images on every push to `main` and on pull requests
-- Pushes images to GitHub Container Registry (`ghcr.io`) 
-- Creates multi-architecture images (AMD64 and ARM64)
-- Uses GitHub's built-in caching for faster builds
+- **AMD64 only** for faster builds (~2-5 minutes instead of 10+ minutes)
+- Uses optimized Dockerfile with better caching layers
+- Pushes to GitHub Container Registry (`ghcr.io`) 
+
+## 📦 Multi-Architecture Release Workflow
+
+For production releases (`docker-release.yml`):
+- Triggered only on GitHub releases or manual dispatch
+- Builds both AMD64 and ARM64 architectures
+- Takes longer (~8-15 minutes) but provides full compatibility
+
+## 🎯 Optimizations Applied
+
+### Dockerfile Optimizations:
+- ✅ Switched to `python:3.12-slim` (smaller base image)
+- ✅ Better layer caching order (dependencies before app code)
+- ✅ Combined RUN commands to reduce layers
+- ✅ Added `--no-cache-dir` and `--clear` flags
+- ✅ Separated dependency installation from app code copying
+
+### Build Optimizations:
+- ✅ Single platform (AMD64) for development builds
+- ✅ GitHub Actions caching enabled
+- ✅ BuildKit inline cache
+- ✅ Separate fast/release workflows
 
 ### Image Tags
-- `main` branch pushes → `ghcr.io/aaronaddleman/easy-mkdocs:main` and `latest`
-- Version tags (e.g., `v1.0.0`) → `ghcr.io/aaronaddleman/easy-mkdocs:1.0.0` and `1.0`
+- `main` branch pushes → `ghcr.io/aaronaddleman/easy-mkdocs:main` and `dev`
+- Version releases → `ghcr.io/aaronaddleman/easy-mkdocs:1.0.0`, `1.0`, `latest`
 - Pull requests → `ghcr.io/aaronaddleman/easy-mkdocs:pr-<number>`
+
+### Workflow Files
+- **`docker-fast.yml`** - Fast development builds (AMD64 only)
+- **`docker-release.yml`** - Production releases (multi-architecture)
+- **`docker-build-push.yml`** - Optimized single-arch main workflow
 
 ### Setup Required
 ✅ **No setup required** - `GITHUB_TOKEN` is automatically provided by GitHub Actions
@@ -39,8 +66,15 @@ The alternative workflow (`docker-hub.yml`) pushes to Docker Hub instead.
 ## Usage
 
 ### Triggering Builds
-- **Automatic**: Push to `main` branch or create a pull request
-- **Manual**: Create a release with a version tag (e.g., `v1.0.0`)
+- **Fast Development**: Push to `main` branch or create a pull request → ~2-5 minutes
+- **Production Release**: Create a GitHub release → ~8-15 minutes (multi-arch)
+- **Manual**: Use "Actions" tab to manually trigger release build
+
+### Expected Build Times
+- **Development builds**: 2-5 minutes (AMD64 only, with caching)
+- **First build**: 5-8 minutes (no cache available)
+- **Release builds**: 8-15 minutes (multi-architecture)
+- **No changes**: ~30 seconds (fully cached)
 
 ### Running the Built Image
 ```bash
@@ -74,3 +108,46 @@ Just commit and push the workflow file to your repository. GitHub Actions will a
 1. Detect the `.github/workflows/` files
 2. Run the workflow on the next push to `main`
 3. Handle all authentication automatically
+
+### Which workflow should I use?
+- **Use `docker-fast.yml`** - Delete the other two for fastest development builds
+- **Use all three** - Keep separate fast development and release workflows
+- **Disable multi-arch** - If you only need AMD64 support
+
+### Troubleshooting Slow Builds
+If builds are still slow:
+1. **Check platform**: Ensure you're only building `linux/amd64` for development
+2. **Enable caching**: Verify `cache-from: type=gha` is present
+3. **Optimize Dockerfile**: Use `.dockerignore` to exclude unnecessary files
+4. **Use smaller base images**: `python:3.12-slim` vs `python:3.12`
+
+## 🧪 Local Testing
+
+You can test your GitHub Actions workflows locally before pushing to GitHub:
+
+### Quick Setup
+```bash
+# Run the setup script
+./setup-local-testing.sh
+
+# Or install manually
+brew install act  # macOS
+```
+
+### Test Your Workflows
+```bash
+# List all workflows
+act -l
+
+# Test fast build workflow (dry run)
+act push -W .github/workflows/docker-fast.yml -n
+
+# Test with actual execution (local only)
+act push -W .github/workflows/docker-fast.yml
+
+# Test with real GHCR push
+./test-ghcr.sh
+```
+
+📖 **See `GHCR_TESTING.md` for end-to-end testing with real pushes**  
+📖 **See `LOCAL_TESTING.md` for complete local testing instructions**
